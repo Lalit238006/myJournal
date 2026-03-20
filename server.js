@@ -3,6 +3,7 @@ import sqlite3 from "sqlite3";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import cors from "cors";
+import { evaluatePrompt } from "./promptEvaluator.js";
 
 const app=express();
 const db=new sqlite3.Database("./journoul.db");
@@ -35,6 +36,10 @@ res.json({token:jwt.sign({id:u.id},SECRET)});
 app.post("/entries",auth,(req,res)=>{
 db.run("INSERT INTO entries(user_id,title,body,mood,created_at) VALUES(?,?,?,?,?)",
 [req.user.id,req.body.title,req.body.body,req.body.mood,Date.now()],()=>res.json({ok:true}));
+});
+
+app.post("/prompts/evaluate",(req,res)=>{
+res.json(evaluatePrompt(req.body?.prompt));
 });
 
 app.listen(4000,()=>console.log("Backend running"));
