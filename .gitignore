@@ -1,0 +1,4 @@
+node_modules/
+myJournal/node_modules/
+journoul.db
+myJournal/journoul.db
